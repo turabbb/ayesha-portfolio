@@ -164,9 +164,11 @@
 
   /* ---------------- Statement: wrap words ---------------- */
   const statement = $("#statement");
-  const accents = ["stories.", "Agents,", "voice", "AI,", "RAG", "SaaS", "save", "share."];
-  statement.innerHTML = statement.textContent.trim().split(/\s+/)
-    .map((w) => `<span class="w${accents.includes(w) ? " accent" : ""}">${esc(w)}</span>`).join(" ");
+  const accents = ["stories", "stand", "out."];
+  $$("span", statement).forEach((part) => {
+    part.innerHTML = part.textContent.trim().split(/\s+/)
+      .map((w) => `<span class="w${accents.includes(w) ? " accent" : ""}">${esc(w)}</span>`).join(" ");
+  });
 
   /* ---------------- Split headings into chars (rich only; lite animates the whole line) ---------------- */
   if (!lite) {
